@@ -1,0 +1,89 @@
+{
+  "source": "MOSS-VoiceGenerator (Apache-2.0); synthetic voices, no real speaker",
+  "selected_on": "2026-12-11",
+  "note": "f_soft chosen first by project owner; owner then asked for multiple voices; voices named after people (synthetic voices, names chosen by assistant, owner may rename)",
+  "voices": [
+    {
+      "name": "rin",
+      "speaker_id": 0,
+      "candidate": "f_soft_s22",
+      "instruction": "Soft, soothing female voice, mid thirties, slow and steady pace, kind and reassuring like an audiobook narrator, clean close-microphone studio recording, neutral accent.",
+      "seed": 22,
+      "display_name": "Rin",
+      "display_name_th": "ริน",
+      "style": "f_soft",
+      "previous_names": [
+        "malee"
+      ]
+    },
+    {
+      "name": "mint",
+      "speaker_id": 1,
+      "candidate": "f_bright_s11",
+      "instruction": "Bright, cheerful female voice in her early thirties, like a professional presenter, crisp and precise articulation, lively but not exaggerated, studio-quality recording, neutral accent.",
+      "seed": 11,
+      "display_name": "Mint",
+      "display_name_th": "มินต์",
+      "style": "f_bright",
+      "previous_names": [
+        "ploy",
+        "fah",
+        "dao"
+      ]
+    },
+    {
+      "name": "kanya",
+      "speaker_id": 2,
+      "candidate": "f_mature_s22",
+      "instruction": "Mature female voice in her fifties, warm, low and calm, confident and kind like a teacher or documentary narrator, clean studio recording, neutral accent.",
+      "seed": 22,
+      "display_name": "Kanya",
+      "display_name_th": "กัญญา",
+      "style": "f_mature",
+      "previous_names": [
+        "ratree"
+      ]
+    },
+    {
+      "name": "kawin",
+      "speaker_id": 3,
+      "candidate": "m_warm_s11",
+      "instruction": "Warm, friendly male voice in his early thirties, calm and clear, medium-low pitch, moderate pace, approachable and trustworthy tone, studio-quality recording with no background noise, neutral accent.",
+      "seed": 11,
+      "display_name": "Kawin",
+      "display_name_th": "กวิน",
+      "style": "m_warm",
+      "previous_names": [
+        "krit",
+        "tawan"
+      ]
+    },
+    {
+      "name": "korn",
+      "speaker_id": 4,
+      "candidate": "m_young_s22",
+      "instruction": "Young male voice in his mid twenties, friendly and upbeat, casual but clear, natural conversational rhythm, clean studio recording, neutral accent.",
+      "seed": 22,
+      "display_name": "Korn",
+      "display_name_th": "กร",
+      "style": "m_young",
+      "previous_names": [
+        "ton",
+        "nont"
+      ]
+    },
+    {
+      "name": "phupha",
+      "speaker_id": 5,
+      "candidate": "m_news_s11",
+      "instruction": "Mature male voice in his forties, deep and resonant, confident newsreader style, even tempo and precise articulation, professional studio recording, neutral accent.",
+      "seed": 11,
+      "display_name": "Phupha",
+      "display_name_th": "ภูผา",
+      "style": "m_news",
+      "previous_names": [
+        "somchai"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "_comment": "Voice design prompts for MOSS-VoiceGenerator (supports English/Chinese prompts and text only). The chosen clip becomes the single reference voice that MOSS-TTS v1.5 clones for th/en/ar data generation. Keep styles neutral and steady: cloning copies style as well as timbre. Edit freely and rerun scripts/design_voices.py.",
+  "reference_text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+  "seeds": [
+    11,
+    22
+  ],
+  "candidates": [
+    {
+      "id": "f_warm",
+      "instruction": "Warm, friendly young adult female voice in her late twenties, calm and clear, medium pitch, moderate speaking pace, gentle smile in the tone, studio-quality recording with no background noise, neutral accent."
+    },
+    {
+      "id": "f_bright",
+      "instruction": "Bright, cheerful female voice in her early thirties, like a professional presenter, crisp and precise articulation, lively but not exaggerated, studio-quality recording, neutral accent."
+    },
+    {
+      "id": "f_soft",
+      "instruction": "Soft, soothing female voice, mid thirties, slow and steady pace, kind and reassuring like an audiobook narrator, clean close-microphone studio recording, neutral accent."
+    },
+    {
+      "id": "m_warm",
+      "instruction": "Warm, friendly male voice in his early thirties, calm and clear, medium-low pitch, moderate pace, approachable and trustworthy tone, studio-quality recording with no background noise, neutral accent."
+    },
+    {
+      "id": "m_news",
+      "instruction": "Mature male voice in his forties, deep and resonant, confident newsreader style, even tempo and precise articulation, professional studio recording, neutral accent."
+    },
+    {
+      "id": "m_young",
+      "instruction": "Young male voice in his mid twenties, friendly and upbeat, casual but clear, natural conversational rhythm, clean studio recording, neutral accent."
+    },
+    {
+      "id": "f_young",
+      "instruction": "Young female voice in her early twenties, energetic and cute but clear, slightly higher pitch, playful and friendly like a streamer, clean studio recording, neutral accent."
+    },
+    {
+      "id": "f_mature",
+      "instruction": "Mature female voice in her fifties, warm, low and calm, confident and kind like a teacher or documentary narrator, clean studio recording, neutral accent."
+    }
+  ]
+}

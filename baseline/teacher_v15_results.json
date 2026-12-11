@@ -1,0 +1,129 @@
+{
+  "model": "MOSS-TTS-Local-Transformer-v1.5",
+  "device": "mps",
+  "dtype": "bf16",
+  "lang_tag": true,
+  "reference": null,
+  "load_s": 4.2,
+  "peak_rss_mb": 9352,
+  "sample_rate": 48000,
+  "rows": [
+    {
+      "id": "th_01",
+      "lang": "th",
+      "text": "สวัสดีครับ วันนี้เราจะมาทดสอบระบบสังเคราะห์เสียงภาษาไทย",
+      "audio_s": 3.84,
+      "wall_s": 10.44,
+      "rtf": 2.719,
+      "asr_text": "สวัสดีครับ วันนี้เราจะมาทดสอบระบบสังเคราะห์เสียงภาษาไทย",
+      "cer": 0.0
+    },
+    {
+      "id": "th_02",
+      "lang": "th",
+      "text": "มหาวิทยาลัยวลัยลักษณ์ จังหวัดนครศรีธรรมราช",
+      "audio_s": 3.04,
+      "wall_s": 6.85,
+      "rtf": 2.253,
+      "asr_text": "มหาวิลย์วรายลักษ์ จังหวัดนาคลสีธรรมราษ",
+      "cer": 0.333
+    },
+    {
+      "id": "th_03",
+      "lang": "th",
+      "text": "เทศบาลเมืองท่าศาลา",
+      "audio_s": 1.76,
+      "wall_s": 4.14,
+      "rtf": 2.352,
+      "asr_text": "เทศบาลเมือง ท่าสาหลา",
+      "cer": 0.125
+    },
+    {
+      "id": "th_04",
+      "lang": "th",
+      "text": "ปัญญาประดิษฐ์ หรือ Artificial Intelligence",
+      "audio_s": 2.08,
+      "wall_s": 4.74,
+      "rtf": 2.278,
+      "asr_text": "เป็นแบบนี้ Artificial Intelligence",
+      "cer": 0.343
+    },
+    {
+      "id": "th_05",
+      "lang": "th",
+      "text": "ราคา 1,299 บาท วันที่ 10 ธันวาคม 2569",
+      "audio_s": 3.6,
+      "wall_s": 8.37,
+      "rtf": 2.326,
+      "asr_text": "ราคา 19 บาท วันที่ 10 ทันวาคม 2569 บาท",
+      "cer": 0.231
+    },
+    {
+      "id": "th_06",
+      "lang": "th",
+      "text": "วันนี้เราจะมาคุยเรื่อง Artificial Intelligence กันนะ",
+      "audio_s": 3.76,
+      "wall_s": 8.88,
+      "rtf": 2.362,
+      "asr_text": "วันิล่าจะมว่าคุยเริ่มArtificial Intelligence กัน",
+      "cer": 0.19
+    },
+    {
+      "id": "en_01",
+      "lang": "en",
+      "text": "Today we are going to talk about Artificial Intelligence.",
+      "audio_s": 5.12,
+      "wall_s": 13.18,
+      "rtf": 2.575,
+      "asr_text": "Today, we are going to talk about artificial intelligence.",
+      "cer": 0.0
+    },
+    {
+      "id": "en_02",
+      "lang": "en",
+      "text": "The price is one thousand two hundred ninety-nine baht, on December tenth.",
+      "audio_s": 4.96,
+      "wall_s": 12.24,
+      "rtf": 2.468,
+      "asr_text": "The price is 1,299 baht on December 10th.",
+      "cer": 0.567
+    },
+    {
+      "id": "ar_01",
+      "lang": "ar",
+      "text": "السلام عليكم ورحمة الله وبركاته",
+      "audio_s": 2.16,
+      "wall_s": 4.99,
+      "rtf": 2.31,
+      "asr_text": "السلام عليكم ورحمة الله وبركاته",
+      "cer": 0.0
+    },
+    {
+      "id": "ar_02",
+      "lang": "ar",
+      "text": "اليوم سنتحدث عن الذكاء الاصطناعي وتطبيقاته في التعليم.",
+      "audio_s": 4.72,
+      "wall_s": 11.71,
+      "rtf": 2.482,
+      "asr_text": "اليوم سنتحدث عن ذكاء الاصطناعي وتطبيقاته في التعليم.",
+      "cer": 0.043
+    },
+    {
+      "id": "mix_01",
+      "lang": "th",
+      "text": "วันนี้เราจะพูดถึงคำว่า Tawhid หรือ التوحيد กันนะ",
+      "audio_s": 6.64,
+      "wall_s": 18.07,
+      "rtf": 2.721,
+      "asr_text": "วันนี้เราจะพูดถึงคำว่า ทาวหิต หรือโตหีต กันนะ",
+      "cer": 0.361
+    }
+  ],
+  "asr_model": "large-v3-turbo",
+  "mean_cer": {
+    "th": 0.204,
+    "en": 0.283,
+    "ar": 0.021,
+    "mix": 0.361
+  }
+}

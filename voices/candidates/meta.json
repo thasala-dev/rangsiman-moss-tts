@@ -1,0 +1,204 @@
+{
+  "model": "MOSS-VoiceGenerator",
+  "sample_rate": 24000,
+  "rows": [
+    {
+      "id": "f_warm_s11",
+      "voice": "f_warm",
+      "seed": 11,
+      "instruction": "Warm, friendly young adult female voice in her late twenties, calm and clear, medium pitch, moderate speaking pace, gentle smile in the tone, studio-quality recording with no background noise, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/f_warm_s11.wav",
+      "audio_s": 11.92,
+      "wall_s": 10.1
+    },
+    {
+      "id": "f_warm_s22",
+      "voice": "f_warm",
+      "seed": 22,
+      "instruction": "Warm, friendly young adult female voice in her late twenties, calm and clear, medium pitch, moderate speaking pace, gentle smile in the tone, studio-quality recording with no background noise, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/f_warm_s22.wav",
+      "audio_s": 16.96,
+      "wall_s": 13.7
+    },
+    {
+      "id": "m_young_s22",
+      "voice": "m_young",
+      "seed": 22,
+      "instruction": "Young male voice in his mid twenties, friendly and upbeat, casual but clear, natural conversational rhythm, clean studio recording, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/m_young_s22.wav",
+      "audio_s": 14.16,
+      "wall_s": 11.8
+    },
+    {
+      "id": "m_young_s33",
+      "voice": "m_young",
+      "seed": 33,
+      "instruction": "Young male voice in his mid twenties, friendly and upbeat, casual but clear, natural conversational rhythm, clean studio recording, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/m_young_s33.wav",
+      "audio_s": 12.08,
+      "wall_s": 10.0
+    },
+    {
+      "id": "m_young_s44",
+      "voice": "m_young",
+      "seed": 44,
+      "instruction": "Young male voice in his mid twenties, friendly and upbeat, casual but clear, natural conversational rhythm, clean studio recording, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/m_young_s44.wav",
+      "audio_s": 15.04,
+      "wall_s": 12.0
+    },
+    {
+      "id": "m_young_s55",
+      "voice": "m_young",
+      "seed": 55,
+      "instruction": "Young male voice in his mid twenties, friendly and upbeat, casual but clear, natural conversational rhythm, clean studio recording, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/m_young_s55.wav",
+      "audio_s": 12.8,
+      "wall_s": 10.4
+    },
+    {
+      "id": "f_bright_s11",
+      "voice": "f_bright",
+      "seed": 11,
+      "instruction": "Bright, cheerful female voice in her early thirties, like a professional presenter, crisp and precise articulation, lively but not exaggerated, studio-quality recording, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/f_bright_s11.wav",
+      "audio_s": 13.04,
+      "note": "meta rebuilt from config"
+    },
+    {
+      "id": "f_bright_s22",
+      "voice": "f_bright",
+      "seed": 22,
+      "instruction": "Bright, cheerful female voice in her early thirties, like a professional presenter, crisp and precise articulation, lively but not exaggerated, studio-quality recording, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/f_bright_s22.wav",
+      "audio_s": 12.16,
+      "note": "meta rebuilt from config"
+    },
+    {
+      "id": "f_soft_s11",
+      "voice": "f_soft",
+      "seed": 11,
+      "instruction": "Soft, soothing female voice, mid thirties, slow and steady pace, kind and reassuring like an audiobook narrator, clean close-microphone studio recording, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/f_soft_s11.wav",
+      "audio_s": 13.84,
+      "note": "meta rebuilt from config"
+    },
+    {
+      "id": "f_soft_s22",
+      "voice": "f_soft",
+      "seed": 22,
+      "instruction": "Soft, soothing female voice, mid thirties, slow and steady pace, kind and reassuring like an audiobook narrator, clean close-microphone studio recording, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/f_soft_s22.wav",
+      "audio_s": 16.08,
+      "note": "meta rebuilt from config"
+    },
+    {
+      "id": "m_news_s11",
+      "voice": "m_news",
+      "seed": 11,
+      "instruction": "Mature male voice in his forties, deep and resonant, confident newsreader style, even tempo and precise articulation, professional studio recording, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/m_news_s11.wav",
+      "audio_s": 13.04,
+      "note": "meta rebuilt from config"
+    },
+    {
+      "id": "m_news_s22",
+      "voice": "m_news",
+      "seed": 22,
+      "instruction": "Mature male voice in his forties, deep and resonant, confident newsreader style, even tempo and precise articulation, professional studio recording, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/m_news_s22.wav",
+      "audio_s": 11.84,
+      "note": "meta rebuilt from config"
+    },
+    {
+      "id": "m_warm_s11",
+      "voice": "m_warm",
+      "seed": 11,
+      "instruction": "Warm, friendly male voice in his early thirties, calm and clear, medium-low pitch, moderate pace, approachable and trustworthy tone, studio-quality recording with no background noise, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/m_warm_s11.wav",
+      "audio_s": 15.28,
+      "note": "meta rebuilt from config"
+    },
+    {
+      "id": "m_warm_s22",
+      "voice": "m_warm",
+      "seed": 22,
+      "instruction": "Warm, friendly male voice in his early thirties, calm and clear, medium-low pitch, moderate pace, approachable and trustworthy tone, studio-quality recording with no background noise, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/m_warm_s22.wav",
+      "audio_s": 14.96,
+      "note": "meta rebuilt from config"
+    },
+    {
+      "id": "f_young_s11",
+      "voice": "f_young",
+      "seed": 11,
+      "instruction": "Young female voice in her early twenties, energetic and cute but clear, slightly higher pitch, playful and friendly like a streamer, clean studio recording, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/f_young_s11.wav",
+      "audio_s": 15.44,
+      "wall_s": 18.0
+    },
+    {
+      "id": "f_young_s22",
+      "voice": "f_young",
+      "seed": 22,
+      "instruction": "Young female voice in her early twenties, energetic and cute but clear, slightly higher pitch, playful and friendly like a streamer, clean studio recording, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/f_young_s22.wav",
+      "audio_s": 16.4,
+      "wall_s": 13.9
+    },
+    {
+      "id": "f_mature_s11",
+      "voice": "f_mature",
+      "seed": 11,
+      "instruction": "Mature female voice in her fifties, warm, low and calm, confident and kind like a teacher or documentary narrator, clean studio recording, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/f_mature_s11.wav",
+      "audio_s": 14.32,
+      "wall_s": 12.1
+    },
+    {
+      "id": "f_mature_s22",
+      "voice": "f_mature",
+      "seed": 22,
+      "instruction": "Mature female voice in her fifties, warm, low and calm, confident and kind like a teacher or documentary narrator, clean studio recording, neutral accent.",
+      "text": "Hello, and welcome. Today I will guide you through a few simple steps, one at a time. Take your time, listen carefully, and feel free to ask questions whenever you like.",
+      "lang": "en",
+      "wav": "/Users/cdimac/myProject/Rangsiman MOSS/voices/candidates/f_mature_s22.wav",
+      "audio_s": 17.2,
+      "wall_s": 14.2
+    }
+  ]
+}

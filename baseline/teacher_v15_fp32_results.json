@@ -1,0 +1,37 @@
+{
+  "model": "MOSS-TTS-Local-Transformer-v1.5",
+  "device": "mps",
+  "dtype": "fp32",
+  "lang_tag": true,
+  "reference": null,
+  "load_s": 17.5,
+  "peak_rss_mb": 10917,
+  "sample_rate": 48000,
+  "rows": [
+    {
+      "id": "th_01",
+      "lang": "th",
+      "text": "สวัสดีครับ วันนี้เราจะมาทดสอบระบบสังเคราะห์เสียงภาษาไทย",
+      "audio_s": 3.92,
+      "wall_s": 11.69,
+      "rtf": 2.983,
+      "asr_text": "เธอตรงนี้",
+      "cer": 0.911
+    },
+    {
+      "id": "en_01",
+      "lang": "en",
+      "text": "Today we are going to talk about Artificial Intelligence.",
+      "audio_s": 3.92,
+      "wall_s": 7.64,
+      "rtf": 1.948,
+      "asr_text": "Amen.",
+      "cer": 0.938
+    }
+  ],
+  "asr_model": "large-v3-turbo",
+  "mean_cer": {
+    "th": 0.911,
+    "en": 0.938
+  }
+}

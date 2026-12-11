@@ -1,0 +1,82 @@
+[
+  {
+    "model": "onnx_out/xs/model.fp16.onnx",
+    "threads": 1,
+    "size_mb": 17.9,
+    "audio_s": 3.33,
+    "latency_s": 0.3501,
+    "rtf": 0.1052,
+    "load_s": 0.12,
+    "peak_rss_mb": 237
+  },
+  {
+    "model": "onnx_out/xs/model.fp16.onnx",
+    "threads": 4,
+    "size_mb": 17.9,
+    "audio_s": 3.33,
+    "latency_s": 0.1043,
+    "rtf": 0.0313,
+    "load_s": 0.11,
+    "peak_rss_mb": 234
+  },
+  {
+    "model": "onnx_out/s/model.fp16.onnx",
+    "threads": 1,
+    "size_mb": 43.8,
+    "audio_s": 5.82,
+    "latency_s": 1.3048,
+    "rtf": 0.224,
+    "load_s": 0.14,
+    "peak_rss_mb": 445
+  },
+  {
+    "model": "onnx_out/s/model.fp16.onnx",
+    "threads": 4,
+    "size_mb": 43.8,
+    "audio_s": 5.82,
+    "latency_s": 0.3691,
+    "rtf": 0.0634,
+    "load_s": 0.14,
+    "peak_rss_mb": 443
+  },
+  {
+    "model": "onnx_out/m/model.fp16.onnx",
+    "threads": 1,
+    "size_mb": 55.5,
+    "audio_s": 5.82,
+    "latency_s": 2.1846,
+    "rtf": 0.3751,
+    "load_s": 0.15,
+    "peak_rss_mb": 506
+  },
+  {
+    "model": "onnx_out/m/model.fp16.onnx",
+    "threads": 4,
+    "size_mb": 55.5,
+    "audio_s": 5.82,
+    "latency_s": 0.6108,
+    "rtf": 0.1049,
+    "load_s": 0.14,
+    "peak_rss_mb": 500
+  },
+  {
+    "model": "onnx_out/l/model.fp16.onnx",
+    "threads": 1,
+    "size_mb": 77.5,
+    "audio_s": 5.27,
+    "latency_s": 1.9344,
+    "rtf": 0.3671,
+    "load_s": 0.15,
+    "peak_rss_mb": 588
+  },
+  {
+    "model": "onnx_out/l/model.fp16.onnx",
+    "threads": 4,
+    "size_mb": 77.5,
+    "audio_s": 5.27,
+    "latency_s": 0.5438,
+    "rtf": 0.1032,
+    "load_s": 0.14,
+    "peak_rss_mb": 583
+  }
+]

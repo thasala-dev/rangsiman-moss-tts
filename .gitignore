@@ -1,0 +1,19 @@
+# large / regenerable
+models/
+.venv*/
+third_party/
+runs/
+onnx_out/
+node_modules/
+data/distill/
+data/smoke/
+voices/clones/
+voices/clones_stage2/
+baseline/*_wavs/
+# local
+.DS_Store
+.pytest_cache/
+__pycache__/
+*.pyc
+.claude/settings.local.json
+.env*

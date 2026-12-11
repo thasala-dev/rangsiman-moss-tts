@@ -1,0 +1,202 @@
+[
+  {
+    "model": "onnx_out/xs/model.onnx",
+    "threads": 1,
+    "size_mb": 35.2,
+    "audio_s": 3.33,
+    "latency_s": 0.3369,
+    "rtf": 0.1012,
+    "load_s": 0.06,
+    "peak_rss_mb": 178
+  },
+  {
+    "model": "onnx_out/xs/model.onnx",
+    "threads": 4,
+    "size_mb": 35.2,
+    "audio_s": 3.33,
+    "latency_s": 0.0941,
+    "rtf": 0.0283,
+    "load_s": 0.06,
+    "peak_rss_mb": 193
+  },
+  {
+    "model": "onnx_out/s/model.onnx",
+    "threads": 1,
+    "size_mb": 86.8,
+    "audio_s": 5.82,
+    "latency_s": 1.2738,
+    "rtf": 0.2187,
+    "load_s": 0.08,
+    "peak_rss_mb": 361
+  },
+  {
+    "model": "onnx_out/s/model.onnx",
+    "threads": 4,
+    "size_mb": 86.8,
+    "audio_s": 5.82,
+    "latency_s": 0.347,
+    "rtf": 0.0596,
+    "load_s": 0.08,
+    "peak_rss_mb": 362
+  },
+  {
+    "model": "onnx_out/m/model.onnx",
+    "threads": 1,
+    "size_mb": 110.1,
+    "audio_s": 5.82,
+    "latency_s": 2.177,
+    "rtf": 0.3738,
+    "load_s": 0.1,
+    "peak_rss_mb": 439
+  },
+  {
+    "model": "onnx_out/m/model.onnx",
+    "threads": 4,
+    "size_mb": 110.1,
+    "audio_s": 5.82,
+    "latency_s": 0.5786,
+    "rtf": 0.0994,
+    "load_s": 0.08,
+    "peak_rss_mb": 431
+  },
+  {
+    "model": "onnx_out/l/model.onnx",
+    "threads": 1,
+    "size_mb": 154.2,
+    "audio_s": 5.27,
+    "latency_s": 1.9198,
+    "rtf": 0.3643,
+    "load_s": 0.09,
+    "peak_rss_mb": 499
+  },
+  {
+    "model": "onnx_out/l/model.onnx",
+    "threads": 4,
+    "size_mb": 154.2,
+    "audio_s": 5.27,
+    "latency_s": 0.5171,
+    "rtf": 0.0981,
+    "load_s": 0.09,
+    "peak_rss_mb": 493
+  },
+  {
+    "model": "onnx_out/xs/model.fp16.onnx",
+    "threads": 1,
+    "error": "onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from onnx_out/xs/model.fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/enc_p/Cast_1_out"
+  },
+  {
+    "model": "onnx_out/xs/model.fp16.onnx",
+    "threads": 4,
+    "error": "onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from onnx_out/xs/model.fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/enc_p/Cast_1_out"
+  },
+  {
+    "model": "onnx_out/s/model.fp16.onnx",
+    "threads": 1,
+    "error": "onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from onnx_out/s/model.fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/enc_p/Cast_1_outp"
+  },
+  {
+    "model": "onnx_out/s/model.fp16.onnx",
+    "threads": 4,
+    "error": "onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from onnx_out/s/model.fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/enc_p/Cast_1_outp"
+  },
+  {
+    "model": "onnx_out/m/model.fp16.onnx",
+    "threads": 1,
+    "error": "onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from onnx_out/m/model.fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/enc_p/Cast_1_outp"
+  },
+  {
+    "model": "onnx_out/m/model.fp16.onnx",
+    "threads": 4,
+    "error": "onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from onnx_out/m/model.fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/enc_p/Cast_1_outp"
+  },
+  {
+    "model": "onnx_out/l/model.fp16.onnx",
+    "threads": 1,
+    "error": "onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from onnx_out/l/model.fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/enc_p/Cast_1_outp"
+  },
+  {
+    "model": "onnx_out/l/model.fp16.onnx",
+    "threads": 4,
+    "error": "onnxruntime.capi.onnxruntime_pybind11_state.Fail: [ONNXRuntimeError] : 1 : FAIL : Load model from onnx_out/l/model.fp16.onnx failed:Type Error: Type (tensor(float16)) of output arg (/enc_p/Cast_1_outp"
+  },
+  {
+    "model": "onnx_out/xs/model.int8.onnx",
+    "threads": 1,
+    "size_mb": 11.5,
+    "audio_s": 3.32,
+    "latency_s": 0.1169,
+    "rtf": 0.0352,
+    "load_s": 0.08,
+    "peak_rss_mb": 156
+  },
+  {
+    "model": "onnx_out/xs/model.int8.onnx",
+    "threads": 4,
+    "size_mb": 11.5,
+    "audio_s": 3.32,
+    "latency_s": 0.0419,
+    "rtf": 0.0126,
+    "load_s": 0.08,
+    "peak_rss_mb": 164
+  },
+  {
+    "model": "onnx_out/s/model.int8.onnx",
+    "threads": 1,
+    "size_mb": 27.1,
+    "audio_s": 5.79,
+    "latency_s": 0.414,
+    "rtf": 0.0715,
+    "load_s": 0.1,
+    "peak_rss_mb": 308
+  },
+  {
+    "model": "onnx_out/s/model.int8.onnx",
+    "threads": 4,
+    "size_mb": 27.1,
+    "audio_s": 5.79,
+    "latency_s": 0.131,
+    "rtf": 0.0226,
+    "load_s": 0.1,
+    "peak_rss_mb": 309
+  },
+  {
+    "model": "onnx_out/m/model.int8.onnx",
+    "threads": 1,
+    "size_mb": 36.3,
+    "audio_s": 5.79,
+    "latency_s": 0.6547,
+    "rtf": 0.113,
+    "load_s": 0.11,
+    "peak_rss_mb": 368
+  },
+  {
+    "model": "onnx_out/m/model.int8.onnx",
+    "threads": 4,
+    "size_mb": 36.3,
+    "audio_s": 5.79,
+    "latency_s": 0.2026,
+    "rtf": 0.035,
+    "load_s": 0.1,
+    "peak_rss_mb": 380
+  },
+  {
+    "model": "onnx_out/l/model.int8.onnx",
+    "threads": 1,
+    "size_mb": 47.4,
+    "audio_s": 5.32,
+    "latency_s": 0.6197,
+    "rtf": 0.1164,
+    "load_s": 0.1,
+    "peak_rss_mb": 367
+  },
+  {
+    "model": "onnx_out/l/model.int8.onnx",
+    "threads": 4,
+    "size_mb": 47.4,
+    "audio_s": 5.32,
+    "latency_s": 0.1918,
+    "rtf": 0.036,
+    "load_s": 0.1,
+    "peak_rss_mb": 367
+  }
+]

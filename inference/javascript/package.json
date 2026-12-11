@@ -1,0 +1,9 @@
+{
+  "name": "rangsiman-moss-tts-web",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "onnxruntime-web": "1.22.0"
+  }
+}

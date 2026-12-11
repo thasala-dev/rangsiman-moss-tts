@@ -1,0 +1,20 @@
+{
+  "model": "MOSS-TTS-v1.5 (8B) via HF Space",
+  "sample_rate": 24000,
+  "rows": [
+    {
+      "id": "th_01",
+      "lang": "th",
+      "text": "สวัสดีครับ วันนี้เราจะมาทดสอบระบบสังเคราะห์เสียงภาษาไทย",
+      "audio_s": 4.24,
+      "wall_s": 49.8,
+      "status": "Done | mode: Direct Generation | language=Thai | elapsed: 42.85s | max_new_tokens=4096, expected_tokens=off, audio_temperature=1.70, audio_top_p=0.80, audio_top_k=25, audio_repetition_penalty=1.00",
+      "asr_text": "สวัสดีครับ วันนี้เราจะมาทดสอบระบบสังครอสเสียงภาษาไทย",
+      "cer": 0.089
+    }
+  ],
+  "asr_model": "large-v3-turbo",
+  "mean_cer": {
+    "th": 0.089
+  }
+}

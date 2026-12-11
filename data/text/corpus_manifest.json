@@ -1,0 +1,41 @@
+{
+  "th": {
+    "source": "Common Voice sentence-collector",
+    "license": "CC0-1.0",
+    "candidates_after_filter": 55797,
+    "selected": 11000
+  },
+  "en": {
+    "source": "Common Voice sentence-collector",
+    "license": "CC0-1.0",
+    "candidates_after_filter": 54194,
+    "selected": 6000
+  },
+  "ar": {
+    "source": "Common Voice sentence-collector",
+    "license": "CC0-1.0",
+    "candidates_after_filter": 45945,
+    "selected": 6000
+  },
+  "numbers": {
+    "source": "project templates",
+    "license": "Apache-2.0",
+    "selected": 1500
+  },
+  "codeswitch": {
+    "source": "project templates",
+    "license": "Apache-2.0",
+    "selected": 1500
+  },
+  "total_rows": 26000,
+  "est_hours_at_14_chars_per_s": {
+    "th": 13.0,
+    "ar": 5.4,
+    "en": 6.0
+  },
+  "splits": {
+    "test": 260,
+    "val": 260,
+    "train": 25480
+  }
+}
