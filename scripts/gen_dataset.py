@@ -85,6 +85,26 @@ def existing_takes(wav_dir: Path) -> dict[str, set[int]]:
     return out
 
 
+def to_device(module, device: str, retries: int = 30):
+    """Move a module tensor by tensor, retrying transient CUDA OOMs. On the shared
+    DGX Spark (unified memory) a whole-module .to() intermittently fails with
+    'out of memory' even with 40+ GB free; per-tensor moves with retry succeed."""
+    import torch
+    if device in ("cpu", "mps"):
+        return module.to(device)
+    for t in list(module.parameters()) + list(module.buffers()):
+        for attempt in range(retries):
+            try:
+                t.data = t.data.to(device)
+                break
+            except Exception as e:  # torch.AcceleratorError / OutOfMemoryError
+                if "out of memory" not in str(e) or attempt == retries - 1:
+                    raise
+                torch.cuda.empty_cache()
+                time.sleep(2)
+    return module
+
+
 def generate(args) -> None:
     import librosa
     import torch
@@ -94,6 +114,8 @@ def generate(args) -> None:
 
     rows = [json.loads(l) for l in open(ROOT / "data" / "text" / "corpus.jsonl", encoding="utf-8")]
     rows = [r for r in rows if r["split"] in ("train", "val")]
+    if args.langs:
+        rows = [r for r in rows if r["lang"] in args.langs.split(",")]
     rows = rows[args.shard::args.num_shards]
     if args.limit:
         rows = rows[: args.limit]
@@ -102,9 +124,9 @@ def generate(args) -> None:
 
     processor = AutoProcessor.from_pretrained(args.model, trust_remote_code=True, codec_path=args.codec)
     # MOSS audio codec gives wrong codes/audio on MPS (verified: roundtrip unintelligible) -> keep on CPU
-    processor.audio_tokenizer = processor.audio_tokenizer.to("cpu" if args.device == "mps" else args.device)
-    model = AutoModel.from_pretrained(args.model, trust_remote_code=True, attn_implementation="sdpa",
-                                      torch_dtype=torch.bfloat16).to(args.device).eval()
+    processor.audio_tokenizer = to_device(processor.audio_tokenizer, "cpu" if args.device == "mps" else args.device)
+    model = to_device(AutoModel.from_pretrained(args.model, trust_remote_code=True, attn_implementation="sdpa",
+                                                torch_dtype=torch.bfloat16), args.device).eval()
     sr = int(processor.model_config.sampling_rate)
     if args.voices:
         voices = parse_voices(args.voices)
@@ -204,7 +226,10 @@ def filter_only(args) -> None:
     from asr_eval import norm
 
     rows = {json.loads(l)["id"]: json.loads(l) for l in open(ROOT / "data" / "text" / "corpus.jsonl", encoding="utf-8")}
-    asr = WhisperModel(args.asr, device="cpu", compute_type="int8", cpu_threads=args.asr_threads)
+    if args.asr_backend == "hf":  # transformers on GPU (CTranslate2 has no CUDA build for ARM64 / DGX Spark)
+        asr = HFWhisper(args.asr_hf, args.beam)
+    else:
+        asr = WhisperModel(args.asr, device="cpu", compute_type="int8", cpu_threads=args.asr_threads)
     scores_path = OUT / "asr_scores.jsonl"
     done = set()
     if scores_path.exists():
@@ -223,6 +248,33 @@ def filter_only(args) -> None:
             time.sleep(30)
 
 
+class HFWhisper:
+    """Same model (Whisper large-v3-turbo) via transformers on CUDA, with the
+    faster-whisper transcribe() interface used below."""
+
+    def __init__(self, name: str, beam: int):
+        import torch
+        from transformers import WhisperForConditionalGeneration, WhisperProcessor
+        self.torch = torch
+        self.proc = WhisperProcessor.from_pretrained(name)
+        self.model = WhisperForConditionalGeneration.from_pretrained(name, torch_dtype=torch.float16)
+        self.model = to_device(self.model, "cuda").eval()
+        self.beam = beam
+
+    def transcribe(self, pcm, language: str, **_):
+        feats = self.proc(pcm, sampling_rate=16000, return_tensors="pt").input_features
+        with self.torch.no_grad():
+            ids = self.model.generate(feats.to("cuda", self.torch.float16), language=language, task="transcribe",
+                                      num_beams=self.beam, max_new_tokens=440)
+        text = self.proc.batch_decode(ids, skip_special_tokens=True)[0]
+
+        class Seg:
+            pass
+        seg = Seg()
+        seg.text = text
+        return [seg], None
+
+
 def score_new(args, asr, rows, scores_path, done, norm, jiwer) -> int:
     n = 0
     with open(scores_path, "a", encoding="utf-8") as f:
@@ -231,7 +283,12 @@ def score_new(args, asr, rows, scores_path, done, norm, jiwer) -> int:
                 continue
             rid, voice = wav.stem.rsplit("_c", 1)[0].split("__")
             r = rows[rid]
-            segs, _ = asr.transcribe(str(wav), language=r["lang"], beam_size=args.beam,
+            # decode ourselves (16 kHz float array): avoids faster-whisper's PyAV reader,
+            # which breaks with some PyAV versions (e.g. in the NVIDIA/vLLM container)
+            import librosa
+            pcm, wsr = sf.read(str(wav), dtype="float32")
+            pcm = librosa.resample(pcm, orig_sr=wsr, target_sr=16000) if wsr != 16000 else pcm
+            segs, _ = asr.transcribe(pcm, language=r["lang"], beam_size=args.beam,
                                      condition_on_previous_text=False)
             hyp = "".join(s.text for s in segs).strip()
             ref = norm(r["teacher_text"], r["lang"])
@@ -292,10 +349,14 @@ def main() -> None:
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--num-shards", type=int, default=1)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--langs", default="", help="comma list, e.g. 'th': generate only these corpus languages")
     ap.add_argument("--filter-only", action="store_true")
     ap.add_argument("--asr", default="large-v3-turbo")
     ap.add_argument("--beam", type=int, default=1, help="Whisper beam size (1 = greedy, ~2-3x faster than 5)")
     ap.add_argument("--asr-threads", type=int, default=6)
+    ap.add_argument("--asr-backend", choices=["ct2", "hf"], default="ct2",
+                    help="ct2 = faster-whisper on CPU; hf = transformers on GPU (DGX Spark)")
+    ap.add_argument("--asr-hf", default="openai/whisper-large-v3-turbo")
     ap.add_argument("--watch", action="store_true", help="filter: keep scoring until generation is done")
     ap.add_argument("--wait-filter", type=int, default=3600, help="generator: max seconds to wait for scores")
     args = ap.parse_args()

@@ -1,7 +1,5 @@
 ---
-# DRAFT model card for https://huggingface.co/thasaladev/rangsiman-moss-tts
-# Not published. license is set only after the dependency audit (spec: never claim
-# "fully unrestricted commercial use" before every model/dataset/library is verified).
+license: apache-2.0
 language:
   - th
   - en
@@ -19,11 +17,11 @@ tags:
 
 # Rangsiman MOSS TTS
 
-> **Status: in development — no released weights yet.** Numbers below marked *target* are design goals, not measurements of a trained model.
+> **v0.2-preview: an experimental release.** English and short Arabic phrases are already clear. Thai is only partly intelligible: the held-out character error rate is 0.36, against 0.09 for the teacher. v0.3, which reads Thai from pronunciations instead of letters, is in training and already does better (see Evaluation).
 
-Lightweight text-to-speech for **Thai (primary), English and Arabic**, including Thai sentences that contain English or Arabic words. One ONNX graph runs on ONNX Runtime for CPU, Web (WASM / WebGPU), Android, iOS and desktop.
+Lightweight text-to-speech for **Thai (primary), English and Arabic**, including Thai sentences that contain English or Arabic words. One ONNX graph of about 24–29 MB runs on ONNX Runtime for CPU, Web (WASM / WebGPU), Android, iOS and desktop.
 
-A sister project of [Rangsiman TTS](https://thasala-dev.github.io/rangsiman-tts/).
+Rangsiman MOSS TTS is a sister project of [Rangsiman TTS](https://thasala-dev.github.io/rangsiman-tts/). Code and training pipeline: [github.com/thasala-dev/rangsiman-moss-tts](https://github.com/thasala-dev/rangsiman-moss-tts).
 
 ## Voices
 
@@ -38,42 +36,78 @@ Six preset voices, selected with `speaker_id`. There is **no voice cloning**: th
 | 4 | korn (กร) | male, young and upbeat |
 | 5 | phupha (ภูผา) | male, deep newsreader |
 
-All voices are synthetic, designed from text descriptions with [MOSS-VoiceGenerator](https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator). No real person's voice was recorded or cloned.
+All six voices are synthetic. They were designed from text descriptions with [MOSS-VoiceGenerator](https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator), and no real person's voice was recorded or cloned. Listen in `samples/`.
 
-## How it is built
+## Files
 
-- **Teacher:** [MOSS-TTS-Local-Transformer-v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5) (Apache-2.0), which speaks 31 languages including Thai.
-- **Data:** the teacher reads sentences from Common Voice's CC0 sentence collection plus project-written number/date/code-switch templates in the six voices. Every clip is transcribed with Whisper and kept only if it matches the text.
-- **Student:** a non-autoregressive VITS-family model (text encoder with per-token language embedding, duration predictor, normalizing flow, HiFi-GAN + iSTFT decoder) with a 6-entry speaker table. Exported as a single ONNX graph (opset 17).
-- **Frontend:** Thai word segmentation (PyThaiNLP newmm), number/date/currency/abbreviation verbalization for th/en/ar, per-token language ids.
+| file | for | size |
+|---|---|---|
+| `model.int8.onnx` | native CPU (Python, Android, iOS, desktop) | 28.8 MB |
+| `model.w8.onnx` | browser WASM: int8 weights, float compute (set `session.disable_quant_qdq=1`) | 24.2 MB |
+| `model.fp16.onnx` | WebGPU / GPU | 47.3 MB |
+| `model.onnx` | fp32 reference | 93.7 MB |
+| `symbols.json`, `speakers.json`, `config.json`, `abbreviations.json` | frontend tables | < 0.1 MB |
+
+## Usage (Python)
+
+The text frontend (normalization, Thai word segmentation, numbers, per-token language ids) currently exists only in Python, in the GitHub repository. A JavaScript port is planned.
+
+```bash
+git clone https://github.com/thasala-dev/rangsiman-moss-tts && cd rangsiman-moss-tts
+pip install onnxruntime numpy soundfile pythainlp
+huggingface-cli download thasaladev/rangsiman-moss-tts --local-dir models/rangsiman-moss-tts
+python inference/python/synthesize.py --model-dir models/rangsiman-moss-tts \
+    --text "สวัสดีครับ วันนี้เราจะคุยเรื่อง AI กัน" --speaker kawin --out hello.wav
+```
 
 ## ONNX interface
 
 | input | shape | type | meaning |
 |---|---|---|---|
-| `input_ids` | [1, T] | int64 | frontend symbol ids |
-| `lang_ids` | [1, T] | int64 | 0 = th, 1 = en, 2 = ar per token |
-| `scales` | [2] | float32 | (noise_scale, length_scale); speed = 1 / length_scale |
+| `input_ids` | [1, T] | int64 | frontend symbol ids (`symbols.json`) |
+| `lang_ids` | [1, T] | int64 | 0 = th, 1 = en, 2 = ar, per token |
+| `scales` | [2] | float32 | (noise_scale, length_scale); speed = 1 / length_scale; default (0.667, 1.0) |
 | `speaker_id` | [1] | int64 | 0–5, see Voices |
 
-Output `audio` [1, S] float32, 24 kHz mono.
+Output: `audio` [1, S] float32, 24 kHz mono.
 
-| build | for | size (*target*) |
-|---|---|---|
-| `model.int8.onnx` | native CPU (Python, Android, iOS, desktop) | ~29 MB |
-| `model.w8.onnx` | browser WASM (int8 weights, float compute) | ~24 MB |
-| `model.fp16.onnx` | WebGPU / GPU | ~47 MB |
+## How it is built
+
+- **Teacher:** [MOSS-TTS-Local-Transformer-v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5) (Apache-2.0).
+- **Data:** the teacher read Common Voice CC0 sentences and project-written number, date and code-switch templates in the six voices. Every clip was transcribed with Whisper and kept only if it matched the text. v0.2 trained on 13.05 h: Thai 10.45 h, English 1.34 h, Arabic 1.25 h.
+- **Student:** VITS-family, non-autoregressive. It has a text encoder with per-token language embedding, a duration predictor, a normalizing flow, a HiFi-GAN + iSTFT decoder and a 6-entry speaker table, with 23.3 M parameters at inference. It was trained for 100k steps on 5.4 h of data, then 60k more steps on 13 h.
 
 ## Evaluation
 
-*Pending training.* Will report Whisper CER per language and voice, MOS-style listening notes, RTF and peak RAM on CPU / WASM / mobile.
+Whisper large-v3-turbo character error rate (CER, lower is better) on 89 held-out sentences that were never used in training. Each sentence is read in one voice.
+
+| | Thai (65) | English (17) | Arabic (7) |
+|---|---|---|---|
+| v0.1 | 0.40 | 0.16 | 0.37 |
+| **v0.2 (this release)** | **0.36** | **0.21** | **0.45** |
+| v0.3 at 5k steps (in training) | 0.27 | 0.18 | 0.50 |
+| teacher (accepted training clips) | ≤ 0.12 | ≤ 0.06 | ≤ 0.12 |
+
+The Arabic set is small, so its numbers move a lot between checkpoints. On an 11-sentence quick set, int8, w8 and fp16 stay within the noise of fp32.
+
+CPU speed with `model.int8.onnx` on an Apple M4 Pro (real-time factor, lower is faster): 0.07 on 1 thread and 0.024 on 4 threads. With `model.w8.onnx` it is 0.22 on 1 thread and 0.06 on 4 threads.
+
+## Known limitations
+
+- Thai is only partly intelligible, especially for proper nouns and transliterated English words.
+- Numbers are read correctly most of the time, but month names are often wrong.
+- Sentence-final particles follow the text, not the voice: write ค่ะ or ครับ yourself.
+- Arabic has little training data, only 1.25 h.
 
 ## License
 
-*To be decided after the audit.* Components checked so far are permissive (MOSS-TTS v1.5, MOSS-Audio-Tokenizer, MOSS-VoiceGenerator: Apache-2.0; Common Voice sentences: CC0; PyThaiNLP: Apache-2.0, word list CC0). See `docs/DATASET_REGISTRY.md` in the source repository.
+Apache-2.0 (see `LICENSE` and `NOTICE`). All inputs to the weights are Apache-2.0, MIT or CC0: the MOSS teacher, codec and VoiceGenerator, Common Voice sentences, and project templates. The audit is in `docs/LICENSE_AUDIT.md` in the GitHub repository. Remaining risks:
 
-## Limitations and intended use
+- The teacher's own training data is outside our control.
+- A synthetic voice could resemble a real person by chance.
 
-Do not use the model to impersonate real people or to deceive. Long or rare Thai proper nouns may be mispronounced.
+This is an engineering check, not legal advice.
 
-Rangsiman MOSS TTS is a community project, not affiliated with or endorsed by OpenMOSS.
+## Intended use
+
+Do not use the model to impersonate real people or to deceive. Rangsiman MOSS TTS is a community project. It is not affiliated with or endorsed by OpenMOSS.

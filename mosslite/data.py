@@ -20,6 +20,7 @@ class TTSDataset(Dataset):
                  cache_dir: str | None = None, speakers: list[str] | None = None):
         root = Path(filelist).resolve().parent
         self.fe = frontend or TextFrontend()
+        self.resample_text = self.fe.g2p_dropout > 0  # new grapheme/phone mix every time an item is read
         self.items = []
         for line in Path(filelist).read_text(encoding="utf-8").splitlines():
             if not line.strip():
@@ -57,7 +58,11 @@ class TTSDataset(Dataset):
     def __getitem__(self, i):
         r = self.items[i]
         wav, spec = self._audio(r["wav"])
-        return (torch.tensor(r["ids"]), torch.tensor(r["langs"]), spec, wav, r["sid"])
+        ids, langs = r["ids"], r["langs"]
+        if self.resample_text:
+            out = self.fe(r["text"], r["lang"])
+            ids, langs = out.ids, out.langs
+        return (torch.tensor(ids), torch.tensor(langs), spec, wav, r["sid"])
 
 
 def collate(batch):

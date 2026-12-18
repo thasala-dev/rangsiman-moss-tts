@@ -5,9 +5,12 @@
 """
 from __future__ import annotations
 
+import random
 import re
 import unicodedata
 from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
 
 from . import symbols as S
 from .normalize import Run, normalize
@@ -33,9 +36,38 @@ class FrontendOutput:
         return "".join(S.SYMBOLS[i] if i > S.EOS_ID else "" for i in self.ids)
 
 
+TH_LEXICON = Path(__file__).resolve().parents[2] / "assets" / "frontend" / "th_lexicon.tsv"
+
+
+@lru_cache(maxsize=1)
+def load_th_lexicon(path: str = str(TH_LEXICON)) -> dict[str, list[str]]:
+    """word -> phone symbols (see symbols.ipa_to_phones)."""
+    lex: dict[str, list[str]] = {}
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        w, _, ipa = line.partition("\t")
+        phones = S.ipa_to_phones(ipa)
+        if w and phones:
+            lex[w] = phones
+    return lex
+
+
 class TextFrontend:
-    def __init__(self, lexicon: dict[str, str] | None = None):
+    """lexicon: normalizer abbreviation overrides. th_g2p: feed Thai words found in the pronunciation
+    lexicon as phones (checkpoints with n_symbols > symbols.N_SYMBOLS_V1); g2p_dropout: training-time
+    chance to keep a known word as graphemes, so the model still reads unknown words at runtime."""
+
+    def __init__(self, lexicon: dict[str, str] | None = None, th_g2p: bool = False, g2p_dropout: float = 0.0,
+                 seed: int | None = None):
         self.lexicon = lexicon or {}
+        self.th_lex = load_th_lexicon() if th_g2p else {}
+        self.g2p_dropout = g2p_dropout
+        self.rng = random.Random(seed) if seed is not None else random  # DataLoader reseeds `random` per worker
+
+    def _th_word(self, word: str) -> list[str]:
+        phones = self.th_lex.get(word)
+        if phones and not (self.g2p_dropout and self.rng.random() < self.g2p_dropout):
+            return phones
+        return list(word)
 
     # -- per-language grapheme streams
     def _th(self, text: str) -> list[str]:
@@ -55,7 +87,14 @@ class TextFrontend:
                 continue
             if out and out[-1] not in (S.SPACE, S.WB) and chars[0] not in S.PUNCT:
                 out.append(S.WB)
-            out.extend(chars)
+            if self.th_lex:
+                parts = "".join(chars).split(S.WB)
+                for j, part in enumerate(parts):
+                    if j:
+                        out.append(S.WB)
+                    out.extend(self._th_word(part) if part else [])
+            else:
+                out.extend(chars)
             if any("ก" <= c <= "๎" for c in chars):
                 prev_word = "".join(chars)
         return out

@@ -22,6 +22,8 @@ from torch.utils.data import DataLoader
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from configs.sizes import SIZES  # noqa: E402
+from mosslite.frontend import symbols as SYM  # noqa: E402
+from mosslite.frontend.frontend import TextFrontend  # noqa: E402
 from mosslite import audio as A  # noqa: E402
 from mosslite.data import BucketSampler, TTSDataset, collate  # noqa: E402
 from mosslite.model import commons  # noqa: E402
@@ -51,6 +53,9 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--size", default="s", choices=list(SIZES))
     ap.add_argument("--resume", default=None)
+    ap.add_argument("--init-from", default=None, help="older checkpoint to warm-start from (smaller symbol table ok)")
+    ap.add_argument("--th-g2p", action="store_true", help="new run: Thai lexicon phones as input")
+    ap.add_argument("--g2p-dropout", type=float, default=0.1, help="chance a known Thai word stays graphemes")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--lr", type=float, default=2e-4)
@@ -70,18 +75,29 @@ def main() -> None:
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
 
+    init = None
     if args.resume:
         ck = torch.load(args.resume, map_location="cpu")
         cfg = ModelConfig(**ck["config"])
+    elif args.init_from:
+        # warm start from an older checkpoint whose symbol table is a prefix of the current one
+        # (append-only rule): copy every weight, grow the text embedding, fresh optimizers
+        init = torch.load(args.init_from, map_location="cpu")
+        ck, cfg = None, ModelConfig(**{**init["config"], "n_symbols": len(SYM.SYMBOLS)})
     else:
         ck, cfg = None, ModelConfig(**SIZES[args.size])
+        if args.th_g2p:
+            cfg.n_symbols = len(SYM.SYMBOLS)
+    th_g2p = cfg.n_symbols > SYM.N_SYMBOLS_V1
+    fe = TextFrontend(th_g2p=th_g2p, g2p_dropout=args.g2p_dropout if th_g2p else 0.0)
+    print(f"n_symbols {cfg.n_symbols}, thai g2p {th_g2p}, g2p dropout {fe.g2p_dropout}", flush=True)
 
     if not cfg.speakers and Path(args.speakers_json).exists():
         # official speaker_id order (what users/runtimes see), not alphabetical
         cfg.speakers = [v["name"] for v in sorted(json.loads(Path(args.speakers_json).read_text())["voices"],
                                                   key=lambda v: v["speaker_id"])]
         cfg.n_speakers = len(cfg.speakers)
-    ds = TTSDataset(args.filelist, cache_dir=str(out / "feature_cache"), speakers=cfg.speakers or None)
+    ds = TTSDataset(args.filelist, frontend=fe, cache_dir=str(out / "feature_cache"), speakers=cfg.speakers or None)
     if not cfg.speakers:  # new run: fix the speaker table from the data
         cfg.speakers = ds.speakers
         cfg.n_speakers = len(ds.speakers)
@@ -96,6 +112,15 @@ def main() -> None:
     opt_g = torch.optim.AdamW(net_g.parameters(), args.lr, betas=(0.8, 0.99), eps=1e-9)
     opt_d = torch.optim.AdamW(net_d.parameters(), args.lr, betas=(0.8, 0.99), eps=1e-9)
     step = 0
+    if init:
+        sd = init["model"]
+        emb = net_g.state_dict()["enc_p.emb.weight"].clone()
+        emb[: sd["enc_p.emb.weight"].size(0)] = sd["enc_p.emb.weight"]
+        net_g.load_state_dict({**sd, "enc_p.emb.weight": emb})
+        net_d.load_state_dict(init["disc"])
+        step = init["step"]
+        print(f"init from {args.init_from} (step {step}), embedding {sd['enc_p.emb.weight'].size(0)} -> "
+              f"{emb.size(0)} symbols", flush=True)
     if ck:
         net_g.load_state_dict(ck["model"]); net_d.load_state_dict(ck["disc"])
         opt_g.load_state_dict(ck["opt_g"]); opt_d.load_state_dict(ck["opt_d"])

@@ -1,0 +1,17 @@
+Rangsiman MOSS TTS
+Copyright 2026 thasaladev. Licensed under the Apache License, Version 2.0.
+
+This model was trained on audio synthesized by the following models (all Apache-2.0):
+  - MOSS-TTS-Local-Transformer-v1.5, OpenMOSS Team
+    https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5
+  - MOSS-Audio-Tokenizer-v2, OpenMOSS Team
+    https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-v2
+  - MOSS-VoiceGenerator, OpenMOSS Team (used to design the six synthetic voices)
+    https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator
+
+Training text: Mozilla Common Voice sentence collector (CC0-1.0), plus number, date and
+code-switch templates written for this project.
+
+Training clips were filtered with OpenAI Whisper large-v3-turbo (MIT). Whisper is not part of the model.
+
+Rangsiman MOSS TTS is a community project. It is not affiliated with or endorsed by OpenMOSS.

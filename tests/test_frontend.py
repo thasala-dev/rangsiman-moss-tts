@@ -112,3 +112,38 @@ def test_arabic_digits_and_tatweel():
 def test_all_ids_in_table():
     o = FE("Hello สวัสดี مرحبا 123 !?", "th")
     assert all(0 <= i < len(S.SYMBOLS) for i in o.ids)
+
+
+# --- Thai pronunciation input (symbols v2) -------------------------------------------------
+def test_symbol_table_is_append_only():
+    assert len(S.SYMBOLS) > S.N_SYMBOLS_V1
+    assert S.SYMBOLS[S.N_SYMBOLS_V1 - 1] == "ٰ"           # last v1 symbol unchanged
+    assert all(s.startswith(S.TH_PHONE_PREFIX) for s in S.SYMBOLS[S.N_SYMBOLS_V1:])
+
+
+def test_ipa_to_phones():
+    assert S.ipa_to_phones("kʰrap4") == ["/kʰ", "/r", "/a", "/p", "/4"]
+    assert S.ipa_to_phones("sa2.wat2") == ["/s", "/a", "/2", "/.", "/w", "/a", "/t", "/2"]
+    assert S.ipa_to_phones("ka2..pʰi4") is None             # TLTK glitch -> rejected
+    assert S.ipa_to_phones("dun") is None                   # no tone -> rejected
+
+
+def test_thai_g2p_known_and_unknown_words():
+    fe = TextFrontend(th_g2p=True)
+    out = fe("ทราย", "th")
+    assert out.text == "/s/aː/j/1"                         # silent ท, real reading
+    assert all(i >= S.N_SYMBOLS_V1 for i in out.ids[1:-1])
+    assert "ฆฆฆฆ" not in fe.th_lex
+    assert fe._th_word("ฆฆฆฆ") == list("ฆฆฆฆ")              # not in the lexicon -> graphemes
+
+
+def test_thai_g2p_off_by_default_and_dropout():
+    assert all(i < S.N_SYMBOLS_V1 for i in TextFrontend()("ทราย", "th").ids)
+    always_graphemes = TextFrontend(th_g2p=True, g2p_dropout=1.0, seed=0)
+    assert all(i < S.N_SYMBOLS_V1 for i in always_graphemes("ทราย", "th").ids)
+
+
+def test_thai_g2p_mixed_sentence_keeps_english_graphemes():
+    out = TextFrontend(th_g2p=True)("วันนี้คุยเรื่อง AI", "th")
+    assert out.text.startswith("/w/a/n/1/./n/iː/4|")
+    assert out.text.endswith(" ay eye")                      # English run stays graphemes
