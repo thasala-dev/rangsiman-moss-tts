@@ -57,9 +57,9 @@ class TextFrontend:
     chance to keep a known word as graphemes, so the model still reads unknown words at runtime."""
 
     def __init__(self, lexicon: dict[str, str] | None = None, th_g2p: bool = False, g2p_dropout: float = 0.0,
-                 seed: int | None = None):
+                 seed: int | None = None, th_lexicon_path: str | None = None):
         self.lexicon = lexicon or {}
-        self.th_lex = load_th_lexicon() if th_g2p else {}
+        self.th_lex = load_th_lexicon(th_lexicon_path or str(TH_LEXICON)) if th_g2p else {}
         self.g2p_dropout = g2p_dropout
         self.rng = random.Random(seed) if seed is not None else random  # DataLoader reseeds `random` per worker
 

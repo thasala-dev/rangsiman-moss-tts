@@ -35,7 +35,9 @@ def main() -> None:
     d = Path(a.model_dir)
     cfg = json.loads((d / "config.json").read_text())
     speakers = json.loads((d / "speakers.json").read_text())
-    fe = TextFrontend(th_g2p=cfg["n_symbols"] > S.N_SYMBOLS_V1)
+    th_g2p = cfg["n_symbols"] > S.N_SYMBOLS_V1  # v0.3+: Thai words are read through the pronunciation lexicon
+    lex = d / "th_lexicon.tsv"  # the lexicon the model was trained with; falls back to the repository copy
+    fe = TextFrontend(th_g2p=th_g2p, th_lexicon_path=str(lex) if lex.exists() else None)
     f = fe(a.text, a.lang)
     if max(f.ids) >= cfg["n_symbols"]:
         sys.exit("frontend symbol table is newer than this model")

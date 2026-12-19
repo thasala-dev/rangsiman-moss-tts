@@ -17,40 +17,32 @@ tags:
 
 # Rangsiman MOSS TTS
 
-> **v0.2-preview: an experimental release.** English and short Arabic phrases are already clear. Thai is only partly intelligible: the held-out character error rate is 0.36, against 0.09 for the teacher. v0.3, which reads Thai from pronunciations instead of letters, is in training and already does better (see Evaluation).
+Lightweight multilingual text-to-speech for **Thai, English and Arabic**, including Thai sentences that mix in English or Arabic words. It ships as a single 24–29 MB ONNX graph that runs on ONNX Runtime for CPU, Web (WASM / WebGPU), Android, iOS and desktop. The license is Apache-2.0.
 
-Lightweight text-to-speech for **Thai (primary), English and Arabic**, including Thai sentences that contain English or Arabic words. One ONNX graph of about 24–29 MB runs on ONNX Runtime for CPU, Web (WASM / WebGPU), Android, iOS and desktop.
+| | |
+|---|---|
+| **Version** | 0.3-preview (step 220,000) |
+| **Languages** | Thai (primary), English, Arabic |
+| **Voices** | 6 preset synthetic voices, no voice cloning |
+| **Parameters** | 23.3 M at inference |
+| **Sample rate** | 24 kHz mono |
+| **Model size** | 24.2 MB (w8) · 28.9 MB (int8) · 47.3 MB (fp16) · 93.7 MB (fp32) |
+| **CPU speed** | Real-time factor 0.023 with int8 on 4 threads (Apple M4 Pro) |
+| **License** | Apache-2.0 |
 
-Rangsiman MOSS TTS is a sister project of [Rangsiman TTS](https://thasala-dev.github.io/rangsiman-tts/). Code and training pipeline: [github.com/thasala-dev/rangsiman-moss-tts](https://github.com/thasala-dev/rangsiman-moss-tts).
+**Links:** [Project page](https://thasala-dev.github.io/rangsiman-tts/moss/) · [Code and training pipeline](https://github.com/thasala-dev/rangsiman-moss-tts) · Sister model: [Rangsiman TTS](https://huggingface.co/thasaladev/rangsiman-tts)
 
-## Voices
+> **Preview status.** On held-out sentences, Thai has a character error rate of 0.20, against 0.09 for the teacher model. Thai is usable but not yet as clear as the teacher, and proper nouns and English words inside Thai sentences are the weakest part. English and short Arabic phrases are clear. The earlier release is still available under the `v0.2-preview` tag.
 
-Six preset voices, selected with `speaker_id`. There is **no voice cloning**: the model has no reference-audio input.
+## What's new in v0.3
 
-| speaker_id | name | style |
-|---|---|---|
-| 0 | rin (ริน) | female, soft and calm |
-| 1 | mint (มินต์) | female, bright presenter |
-| 2 | kanya (กัญญา) | female, mature and warm |
-| 3 | kawin (กวิน) | male, warm |
-| 4 | korn (กร) | male, young and upbeat |
-| 5 | phupha (ภูผา) | male, deep newsreader |
+- **Thai is read from pronunciations.** Thai words found in a 61,515-word lexicon (`th_lexicon.tsv`) go to the model as phones and tones. Unknown words fall back to letters.
+- **Held-out Thai CER fell from 0.36 to 0.20.** Arabic improved from 0.45 to 0.41, and English held steady at 0.20.
+- **New lexicon file.** `th_lexicon.tsv` ships with the model. The reference script loads it from the model folder, so the pronunciations always match the model.
 
-All six voices are synthetic. They were designed from text descriptions with [MOSS-VoiceGenerator](https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator), and no real person's voice was recorded or cloned. Listen in `samples/`.
+## Quick start (Python)
 
-## Files
-
-| file | for | size |
-|---|---|---|
-| `model.int8.onnx` | native CPU (Python, Android, iOS, desktop) | 28.8 MB |
-| `model.w8.onnx` | browser WASM: int8 weights, float compute (set `session.disable_quant_qdq=1`) | 24.2 MB |
-| `model.fp16.onnx` | WebGPU / GPU | 47.3 MB |
-| `model.onnx` | fp32 reference | 93.7 MB |
-| `symbols.json`, `speakers.json`, `config.json`, `abbreviations.json` | frontend tables | < 0.1 MB |
-
-## Usage (Python)
-
-The text frontend (normalization, Thai word segmentation, numbers, per-token language ids) currently exists only in Python, in the GitHub repository. A JavaScript port is planned.
+The text frontend handles normalization, Thai word segmentation, numbers, the pronunciation lexicon and per-token language ids. For now it is available in Python from the GitHub repository; a JavaScript port is planned.
 
 ```bash
 git clone https://github.com/thasala-dev/rangsiman-moss-tts && cd rangsiman-moss-tts
@@ -60,54 +52,140 @@ python inference/python/synthesize.py --model-dir models/rangsiman-moss-tts \
     --text "สวัสดีครับ วันนี้เราจะคุยเรื่อง AI กัน" --speaker kawin --out hello.wav
 ```
 
+Useful options:
+- `--model model.w8.onnx` picks another file (see the Files section).
+- `--lang en` or `--lang ar` sets the main language of the text.
+- `--speed 1.1` speaks faster.
+
+To pin a release, pass `--revision v0.3-preview` to `huggingface-cli download`.
+
+## Voices
+
+The voice is selected with `speaker_id`. The model has no reference-audio input, so voice cloning is not possible.
+
+| speaker_id | Name | Style |
+|---|---|---|
+| 0 | rin (ริน) | Female, soft and calm |
+| 1 | mint (มินต์) | Female, bright presenter |
+| 2 | kanya (กัญญา) | Female, mature and warm |
+| 3 | kawin (กวิน) | Male, warm |
+| 4 | korn (กร) | Male, young and upbeat |
+| 5 | phupha (ภูผา) | Male, deep newsreader |
+
+All six voices are synthetic. They were designed from text descriptions with [MOSS-VoiceGenerator](https://huggingface.co/OpenMOSS-Team/MOSS-VoiceGenerator), and no real person's voice was recorded or cloned. Example audio is in `samples/`.
+
+## Files
+
+| File | Recommended for | Size |
+|---|---|---|
+| `model.w8.onnx` | Best quality per MB; browser WASM. Weights are int8 and compute is float, so set `session.disable_quant_qdq=1` | 24.2 MB |
+| `model.int8.onnx` | Fastest on native CPU (Python, Android, iOS, desktop) | 28.9 MB |
+| `model.fp16.onnx` | WebGPU and GPU | 47.3 MB |
+| `model.onnx` | fp32 reference | 93.7 MB |
+| `th_lexicon.tsv` | Thai word-to-pronunciation lexicon (61,515 words) | 2.6 MB |
+| `symbols.json`, `speakers.json`, `config.json`, `abbreviations.json` | Frontend tables and model metadata | < 0.1 MB |
+
 ## ONNX interface
 
-| input | shape | type | meaning |
+| Input | Shape | Type | Description |
 |---|---|---|---|
-| `input_ids` | [1, T] | int64 | frontend symbol ids (`symbols.json`) |
-| `lang_ids` | [1, T] | int64 | 0 = th, 1 = en, 2 = ar, per token |
-| `scales` | [2] | float32 | (noise_scale, length_scale); speed = 1 / length_scale; default (0.667, 1.0) |
+| `input_ids` | [1, T] | int64 | Frontend symbol ids from `symbols.json`. Ids 158–202 are Thai phones and tones |
+| `lang_ids` | [1, T] | int64 | Language of each token: 0 = th, 1 = en, 2 = ar |
+| `scales` | [2] | float32 | (noise_scale, length_scale). Speed is 1 / length_scale. Default (0.667, 1.0) |
 | `speaker_id` | [1] | int64 | 0–5, see Voices |
 
-Output: `audio` [1, S] float32, 24 kHz mono.
-
-## How it is built
-
-- **Teacher:** [MOSS-TTS-Local-Transformer-v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5) (Apache-2.0).
-- **Data:** the teacher read Common Voice CC0 sentences and project-written number, date and code-switch templates in the six voices. Every clip was transcribed with Whisper and kept only if it matched the text. v0.2 trained on 13.05 h: Thai 10.45 h, English 1.34 h, Arabic 1.25 h.
-- **Student:** VITS-family, non-autoregressive. It has a text encoder with per-token language embedding, a duration predictor, a normalizing flow, a HiFi-GAN + iSTFT decoder and a 6-entry speaker table, with 23.3 M parameters at inference. It was trained for 100k steps on 5.4 h of data, then 60k more steps on 13 h.
+Output: `audio`, shape [1, S], float32, 24 kHz mono.
 
 ## Evaluation
 
-Whisper large-v3-turbo character error rate (CER, lower is better) on 89 held-out sentences that were never used in training. Each sentence is read in one voice.
+Metric: character error rate (CER), lower is better. Transcripts come from Whisper large-v3-turbo. The test set is 89 held-out sentences never used in training, each read by one voice.
 
-| | Thai (65) | English (17) | Arabic (7) |
+| Model | Thai (65) | English (17) | Arabic (7) |
 |---|---|---|---|
 | v0.1 | 0.40 | 0.16 | 0.37 |
-| **v0.2 (this release)** | **0.36** | **0.21** | **0.45** |
-| v0.3 at 5k steps (in training) | 0.27 | 0.18 | 0.50 |
-| teacher (accepted training clips) | ≤ 0.12 | ≤ 0.06 | ≤ 0.12 |
+| v0.2 | 0.36 | 0.21 | 0.45 |
+| **v0.3 (this release)** | **0.20** | **0.20** | **0.41** |
+| Teacher (accepted training clips) | ≤ 0.12 | ≤ 0.06 | ≤ 0.12 |
 
-The Arabic set is small, so its numbers move a lot between checkpoints. On an 11-sentence quick set, int8, w8 and fp16 stay within the noise of fp32.
+The Arabic set is small, so its scores vary between checkpoints.
 
-CPU speed with `model.int8.onnx` on an Apple M4 Pro (real-time factor, lower is faster): 0.07 on 1 thread and 0.024 on 4 threads. With `model.w8.onnx` it is 0.22 on 1 thread and 0.06 on 4 threads.
+**Quantized files.** These scores use an 11-sentence quick set read by all six voices. The set is deliberately harder than the held-out set (numbers, dates, proper nouns), so the scores are higher.
 
-## Known limitations
+| File | Thai | English | Arabic |
+|---|---|---|---|
+| `model.onnx` (fp32) | 0.26 | 0.32 | 0.32 |
+| `model.w8.onnx` | 0.26 | 0.32 | 0.25 |
+| `model.fp16.onnx` | 0.30 | 0.31 | 0.37 |
+| `model.int8.onnx` | 0.32 | 0.33 | 0.36 |
 
-- Thai is only partly intelligible, especially for proper nouns and transliterated English words.
-- Numbers are read correctly most of the time, but month names are often wrong.
-- Sentence-final particles follow the text, not the voice: write ค่ะ or ครับ yourself.
-- Arabic has little training data, only 1.25 h.
+`model.w8.onnx` keeps fp32 quality. `model.int8.onnx` gives up some Thai clarity for speed.
+
+**Speed.** Real-time factor on CPU (Apple M4 Pro), lower is faster:
+
+| File | 1 thread | 4 threads |
+|---|---|---|
+| `model.int8.onnx` | 0.070 | 0.023 |
+| `model.w8.onnx` | 0.218 | 0.059 |
+| `model.fp16.onnx` | 0.224 | 0.065 |
+
+## Training
+
+- **Approach.** This is knowledge distillation. A large teacher model generated all of the training audio, and a small student learned to reproduce it.
+- **Teacher.** [MOSS-TTS-Local-Transformer-v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5) (Apache-2.0).
+- **Data.** The teacher read, in the six voices:
+  - Common Voice sentences (CC0)
+  - number, date and code-switch templates written for this project
+
+  Each clip was transcribed with Whisper and kept only if it matched the text. That left 13.05 h: Thai 10.45 h, English 1.34 h, Arabic 1.25 h.
+- **Student.** A non-autoregressive VITS-family model:
+  - text encoder with per-token language embeddings
+  - duration predictor
+  - normalizing flow
+  - HiFi-GAN + iSTFT decoder
+  - six-entry speaker table
+- **Thai pronunciation.** The lexicon was generated with [TLTK](https://pypi.org/project/tltk/) (BSD-3-Clause, Chulalongkorn University) from the PyThaiNLP word list and the training text. During training, 10% of known words were kept as letters, so the model can still read words that are not in the lexicon.
+- **Schedule.**
+  - v0.1: 100k steps on 5.4 h
+  - v0.2: 60k more steps on 13 h
+  - v0.3: 60k more steps on the same 13 h, with the symbol table grown from 158 to 203 for Thai phones
+
+## Limitations
+
+- Thai proper nouns, such as place and university names, are often misread. So are English words written in Thai script.
+- Numbers are usually read correctly, but month names are often wrong.
+- Sentence-final particles follow the text, not the voice. Write ค่ะ or ครับ yourself.
+- Arabic training data is limited to 1.25 h.
 
 ## License
 
-Apache-2.0 (see `LICENSE` and `NOTICE`). All inputs to the weights are Apache-2.0, MIT or CC0: the MOSS teacher, codec and VoiceGenerator, Common Voice sentences, and project templates. The audit is in `docs/LICENSE_AUDIT.md` in the GitHub repository. Remaining risks:
+The model weights are released under **Apache-2.0**; see `LICENSE` and `NOTICE`. Every input to the weights is Apache-2.0, MIT, BSD-3-Clause or CC0:
+- the MOSS teacher, codec and VoiceGenerator
+- Common Voice sentences
+- the project templates
+- the TLTK-generated lexicon (see `LICENSE-TLTK.txt`)
 
-- The teacher's own training data is outside our control.
+The full audit is in [`docs/LICENSE_AUDIT.md`](https://github.com/thasala-dev/rangsiman-moss-tts/blob/main/docs/LICENSE_AUDIT.md).
+
+Known residual risks:
+- The teacher's own training data is outside this project's control.
 - A synthetic voice could resemble a real person by chance.
+- The TLTK 1.11 package declares BSD-3-Clause but still includes an older GPL-3.0 license file. This release follows the declared license.
 
-This is an engineering check, not legal advice.
+This summary is an engineering review, not legal advice.
 
 ## Intended use
 
-Do not use the model to impersonate real people or to deceive. Rangsiman MOSS TTS is a community project. It is not affiliated with or endorsed by OpenMOSS.
+The model is intended for applications such as reading text aloud, accessibility and voice interfaces. Do not use it to impersonate real people or to deceive listeners.
+
+## Citation
+
+```bibtex
+@misc{rangsiman_moss_tts_2026,
+  title        = {Rangsiman MOSS TTS: a lightweight Thai, English and Arabic text-to-speech model distilled from MOSS-TTS},
+  author       = {thasaladev},
+  year         = {2026},
+  howpublished = {\url{https://huggingface.co/thasaladev/rangsiman-moss-tts}}
+}
+```
+
+Rangsiman MOSS TTS is an independent community project. It is not affiliated with or endorsed by OpenMOSS.

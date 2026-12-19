@@ -12,6 +12,12 @@ This model was trained on audio synthesized by the following models (all Apache-
 Training text: Mozilla Common Voice sentence collector (CC0-1.0), plus number, date and
 code-switch templates written for this project.
 
+Thai pronunciation lexicon (th_lexicon.tsv, used from v0.3): pronunciations generated with
+TLTK, Thai Language Toolkit (BSD-3-Clause),
+Copyright (c) 2018 Dept of Linguistics, Chulalongkorn University. All rights reserved.
+https://pypi.org/project/tltk/
+The word list comes from PyThaiNLP corpus data (CC0) and the training text above.
+
 Training clips were filtered with OpenAI Whisper large-v3-turbo (MIT). Whisper is not part of the model.
 
 Rangsiman MOSS TTS is a community project. It is not affiliated with or endorsed by OpenMOSS.
