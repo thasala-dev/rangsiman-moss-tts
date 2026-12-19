@@ -15,6 +15,23 @@ tags:
   - distillation
 ---
 
+<p align="center">
+  <img src="https://huggingface.co/thasaladev/rangsiman-moss-tts/resolve/main/assets/banner.png" alt="Rangsiman MOSS TTS: Thai, English and Arabic text-to-speech in one small ONNX model" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://huggingface.co/thasaladev/rangsiman-moss-tts/tree/v0.3-preview"><img alt="version: v0.3 preview" src="https://img.shields.io/badge/version-v0.3%20preview-2E6B46?style=flat-square"></a>
+  <a href="#license"><img alt="license: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-2E6B46?style=flat-square"></a>
+  <a href="#voices"><img alt="languages: th · en · ar" src="https://img.shields.io/badge/languages-th%20%C2%B7%20en%20%C2%B7%20ar-57534E?style=flat-square"></a>
+  <a href="#files"><img alt="ONNX: 24–94 MB" src="https://img.shields.io/badge/ONNX-24%E2%80%9394%20MB-57534E?style=flat-square&logo=onnx&logoColor=white"></a>
+  <a href="#evaluation"><img alt="Thai CER: 0.20" src="https://img.shields.io/badge/Thai%20CER-0.20-F26A1B?style=flat-square"></a>
+</p>
+<p align="center">
+  <a href="https://thasala-dev.github.io/rangsiman-tts/moss/"><img alt="Project page: Listen" src="https://img.shields.io/badge/Project%20page-Listen-2E6B46?style=flat-square"></a>
+  <a href="https://github.com/thasala-dev/rangsiman-moss-tts"><img alt="GitHub: Code" src="https://img.shields.io/badge/GitHub-Code-57534E?style=flat-square&logo=github&logoColor=white"></a>
+  <a href="https://huggingface.co/thasaladev/rangsiman-tts"><img alt="Sister model: Rangsiman TTS" src="https://img.shields.io/badge/Sister%20model-Rangsiman%20TTS-F26A1B?style=flat-square&logo=huggingface&logoColor=white"></a>
+</p>
+
 # Rangsiman MOSS TTS
 
 Lightweight multilingual text-to-speech for **Thai, English and Arabic**, including Thai sentences that mix in English or Arabic words. It ships as a single 24–29 MB ONNX graph that runs on ONNX Runtime for CPU, Web (WASM / WebGPU), Android, iOS and desktop. The license is Apache-2.0.
@@ -30,8 +47,6 @@ Lightweight multilingual text-to-speech for **Thai, English and Arabic**, includ
 | **CPU speed** | Real-time factor 0.023 with int8 on 4 threads (Apple M4 Pro) |
 | **License** | Apache-2.0 |
 
-**Links:** [Project page](https://thasala-dev.github.io/rangsiman-tts/moss/) · [Code and training pipeline](https://github.com/thasala-dev/rangsiman-moss-tts) · Sister model: [Rangsiman TTS](https://huggingface.co/thasaladev/rangsiman-tts)
-
 > **Preview status.** On held-out sentences, Thai has a character error rate of 0.20, against 0.09 for the teacher model. Thai is usable but not yet as clear as the teacher, and proper nouns and English words inside Thai sentences are the weakest part. English and short Arabic phrases are clear. The earlier release is still available under the `v0.2-preview` tag.
 
 ## What's new in v0.3
@@ -39,6 +54,20 @@ Lightweight multilingual text-to-speech for **Thai, English and Arabic**, includ
 - **Thai is read from pronunciations.** Thai words found in a 61,515-word lexicon (`th_lexicon.tsv`) go to the model as phones and tones. Unknown words fall back to letters.
 - **Held-out Thai CER fell from 0.36 to 0.20.** Arabic improved from 0.45 to 0.41, and English held steady at 0.20.
 - **New lexicon file.** `th_lexicon.tsv` ships with the model. The reference script loads it from the model folder, so the pronunciations always match the model.
+
+## Listen
+
+Rendered by the v0.3 checkpoint (step 220,000) at default settings. Only the sentences were chosen; no takes were cherry-picked. More voices are on the [project page](https://thasala-dev.github.io/rangsiman-tts/moss/#listen).
+
+| Voice | Language | Text | Audio |
+|---|---|---|---|
+| kawin | th | สวัสดีครับ วันนี้เราจะมาทดสอบระบบสังเคราะห์เสียงภาษาไทย | <audio controls preload="none" src="https://huggingface.co/thasaladev/rangsiman-moss-tts/resolve/main/samples/kawin_th_01.wav"></audio> |
+| phupha | th | มหาวิทยาลัยวลัยลักษณ์ จังหวัดนครศรีธรรมราช | <audio controls preload="none" src="https://huggingface.co/thasaladev/rangsiman-moss-tts/resolve/main/samples/phupha_th_02.wav"></audio> |
+| rin | th | ราคา 1,299 บาท วันที่ 10 ธันวาคม 2569 | <audio controls preload="none" src="https://huggingface.co/thasaladev/rangsiman-moss-tts/resolve/main/samples/rin_th_05.wav"></audio> |
+| mint | th + en | วันนี้เราจะมาคุยเรื่อง Artificial Intelligence กันนะ | <audio controls preload="none" src="https://huggingface.co/thasaladev/rangsiman-moss-tts/resolve/main/samples/mint_th_06.wav"></audio> |
+| korn | th + en + ar | วันนี้เราจะพูดถึงคำว่า Tawhid หรือ التوحيد กันนะ | <audio controls preload="none" src="https://huggingface.co/thasaladev/rangsiman-moss-tts/resolve/main/samples/korn_mix_01.wav"></audio> |
+| kanya | en | Today we are going to talk about Artificial Intelligence. | <audio controls preload="none" src="https://huggingface.co/thasaladev/rangsiman-moss-tts/resolve/main/samples/kanya_en_01.wav"></audio> |
+| kanya | ar | السلام عليكم ورحمة الله وبركاته | <audio controls preload="none" src="https://huggingface.co/thasaladev/rangsiman-moss-tts/resolve/main/samples/kanya_ar_01.wav"></audio> |
 
 ## Quick start (Python)
 
